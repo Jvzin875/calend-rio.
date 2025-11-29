@@ -1,0 +1,192 @@
+/* Configurações Globais */
+
+:root {
+    --primary-color: #E91E63;
+    /* Rosa do amor */
+    --secondary-color: #FFC107;
+    /* Amarelo de destaque */
+    --text-color: #333;
+    --bg-opacity: 0.95;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+}
+
+
+/* Fundo Dinâmico com Imagem */
+
+#background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* SUBSTITUA AQUI PELA SUA IMAGEM (link ou nome do arquivo) */
+    background-image: url('URL_DA_SUA_IMAGEM_AQUI.jpg');
+    background-size: cover;
+    background-position: center;
+    /* Efeito de desfoque e escurecimento para melhorar a leitura do texto */
+    filter: blur(5px) brightness(0.7);
+    z-index: -1;
+}
+
+
+/* Container Principal do Calendário */
+
+.calendar-container {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, var(--bg-opacity));
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+
+/* Título */
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 2.2em;
+}
+
+
+/* Controles de Navegação (Mês/Ano) */
+
+.header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+#current-month-year {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin: 0;
+}
+
+.header-controls button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.header-controls button:hover {
+    background-color: #C2185B;
+    transform: translateY(-2px);
+}
+
+
+/* Dias da Semana (Layout Fixo) */
+
+.days-of-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    font-weight: bold;
+    color: var(--primary-color);
+    padding: 10px 0;
+    border-bottom: 2px solid var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.days-of-week span {
+    text-align: center;
+    padding: 5px 0;
+}
+
+
+/* Grid Principal do Calendário (Dias) */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.day {
+    min-height: 100px;
+    /* Espaço para anotação */
+    padding: 10px 5px;
+    border: 1px solid #FFCDD2;
+    /* Borda rosa clara */
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #FCE4EC;
+    /* Fundo mais claro */
+    transition: background-color 0.2s, box-shadow 0.2s;
+    text-align: left;
+    position: relative;
+    font-size: 1.1em;
+}
+
+.day:hover {
+    background-color: #F8BBD0;
+    /* Rosa mais intensa no hover */
+    box-shadow: 0 0 10px rgba(233, 30, 99, 0.5);
+}
+
+
+/* Estilos de elementos dentro do dia */
+
+.day-number {
+    font-weight: bold;
+    color: var(--text-color);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.day-note {
+    font-size: 0.8em;
+    color: #888;
+    white-space: pre-wrap;
+    /* Permite quebras de linha na anotação */
+    word-wrap: break-word;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+
+/* Estilo para dias de outros meses */
+
+.day-outside {
+    background-color: #EEE;
+    color: #AAA;
+    cursor: default;
+    border-color: #DDD;
+}
+
+.day-outside:hover {
+    background-color: #EEE;
+    box-shadow: none;
+}
+
+
+/* Destaque para o dia de hoje */
+
+.current-day {
+    border: 3px solid var(--secondary-color) !important;
+    background-color: #FFF9C4;
+    font-weight: bold;
+}
+
+
+/* Nota de instrução */
+
+.note {
+    margin-top: 20px;
+    color: #666;
+    font-style: italic;
+}
